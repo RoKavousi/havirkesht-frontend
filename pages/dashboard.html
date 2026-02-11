@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>داشبورد | هاویرکشت</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="dashboard">
+
+<header class="header">
+  <h2>داشبورد هاویرکشت</h2>
+  <button id="logoutBtn">خروج</button>
+</header>
+
+<nav class="sidebar">
+  <button data-page="province">ثبت استان</button>
+  <button data-page="contract">قرارداد کشاورزان</button>
+</nav>
+
+<main class="content">
+
+  <!-- ثبت استان -->
+  <section id="province" class="page hidden">
+    <h3>ثبت استان</h3>
+
+    <div style="margin-bottom:12px">
+      <input id="provinceName" placeholder="نام استان">
+      <button id="addProvinceBtn">افزودن</button>
+    </div>
+
+    <table border="1" width="100%">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>نام استان</th>
+          <th>عملیات</th>
+        </tr>
+      </thead>
+      <tbody id="provinceTable"></tbody>
+    </table>
+  </section>
+
+  <!-- قرارداد کشاورزان -->
+  <section id="contract" class="page hidden">
+    قرارداد کشاورزان
+  </section>
+
+</main>
+
+<!-- گارد احراز هویت + لاگ‌اوت + سوییچ تب‌ها -->
+<script type="module">
+  import Auth from '../js/auth.js';
+
+  // اگر لاگین نیست → برگرد لاگین
+  if (!Auth.isAuthenticated()) {
+    window.location.href = '../index.html';
+  }
+
+  // خروج
+  document.getElementById('logoutBtn').addEventListener('click', () => {
+    Auth.logout();
+  });
+
+  // سوییچ صفحات
+  document.querySelectorAll('.sidebar button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.page').forEach(p =>
+        p.classList.add('hidden')
+      );
+      document
+        .getElementById(btn.dataset.page)
+        .classList.remove('hidden');
+    });
+  });
+</script>
+
+<!-- فقط مخصوص ثبت استان -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="../js/alerts.js"></script>
+<script type="module" src="../js/province.js"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>قرارداد کشاورز</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+<h2>قرارداد کشاورز</h2>
+
+<div>
+  <input id="farmer" placeholder="نام کشاورز" />
+  <input id="village" placeholder="روستا" />
+  <input id="area" type="number" placeholder="مقدار زمین (هکتار)" />
+  <button onclick="addContract()">ثبت قرارداد</button>
+</div>
+
+<table border="1" style="margin-top:20px;width:100%">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>کشاورز</th>
+      <th>روستا</th>
+      <th>زمین</th>
+      <th>عملیات</th>
+    </tr>
+  </thead>
+  <tbody id="contractsTable"></tbody>
+</table>
+
+<script src="../js/app.js"></script>
+
+</body>
+</html>
